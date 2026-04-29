@@ -115,14 +115,14 @@ export function PromptTable({ rows, sortAsc, onToggleSort }: Props) {
 
       <ul className="mt-6 flex flex-col gap-3 sm:mt-8 md:hidden">
         {rows.length === 0 ? (
-          <li className="shadow-card border border-border-light bg-surface p-6 text-center text-base font-semibold text-[hsl(0,0%,32%)] rounded-[var(--radius-soft)]">
+          <li className="shadow-card border border-border-light bg-white/85 p-6 text-center text-base font-semibold text-[hsl(0,0%,32%)] backdrop-blur-sm rounded-[var(--radius-soft)]">
             조건에 맞는 프롬프트가 없습니다.
           </li>
         ) : null}
         {rows.map((r) => (
           <li
             key={r.id}
-            className="group shadow-card border border-border-light bg-surface p-4 rounded-[var(--radius-soft)] transition-[background-color,border-color,box-shadow] duration-200 ease-out hover:border-gemini-blue/40 hover:bg-gemini-tint/25 hover:shadow-card-hover focus-within:border-gemini-blue/40 focus-within:bg-gemini-tint/25 focus-within:shadow-card-hover sm:p-5"
+            className="group shadow-card border border-border-light bg-white/85 p-4 rounded-[var(--radius-soft)] backdrop-blur-sm transition-[background-color,border-color,box-shadow] duration-200 ease-out hover:border-gemini-blue/40 hover:bg-gemini-tint/40 hover:shadow-card-hover focus-within:border-gemini-blue/40 focus-within:bg-gemini-tint/40 focus-within:shadow-card-hover sm:p-5"
           >
             <p className="text-sm font-bold uppercase tracking-wide text-ink transition-colors duration-200 group-hover:text-gemini-blue-dark">
               {r.chapter}

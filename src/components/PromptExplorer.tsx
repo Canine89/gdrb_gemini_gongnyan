@@ -53,7 +53,7 @@ export function PromptExplorer({ initialRows }: Props) {
       </p>
 
       <ScrollReveal className="mt-8 w-full sm:mt-10">
-        <div className="w-full border border-border-light bg-surface-muted p-4 shadow-card sm:p-8 md:p-10 rounded-[var(--radius-soft)]">
+        <div className="surface-tinted-rainbow w-full border border-border-light bg-white/75 p-4 shadow-card backdrop-blur-sm sm:p-8 md:p-10 rounded-[var(--radius-soft)]">
           <SearchBar
             query={query}
             onQueryChange={setQuery}

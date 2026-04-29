@@ -39,11 +39,53 @@
   --font-sans: "Pretendard", Arial, ui-sans-serif, system-ui, sans-serif;
 }
 
-body {
+html {
+  /* 베이스 흰색 위에 Gemini 4색(파랑→빨강→노랑→초록)을 사선으로 은은히 반복.
+     스크롤 시 따라오지 않도록 fixed로 고정해 "벽지" 느낌을 유지한다. */
   background-color: var(--color-surface);
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(66, 133, 244, 0.06) 0,
+    rgba(66, 133, 244, 0.06) 160px,
+    rgba(234, 67, 53, 0.06) 160px,
+    rgba(234, 67, 53, 0.06) 320px,
+    rgba(251, 188, 5, 0.06) 320px,
+    rgba(251, 188, 5, 0.06) 480px,
+    rgba(52, 168, 83, 0.06) 480px,
+    rgba(52, 168, 83, 0.06) 640px
+  );
+  background-attachment: fixed;
+}
+
+body {
+  background-color: transparent;
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-weight: 600;
+}
+
+/* 카드 내부에 외부 배경과 동일한 사선 패턴을 한층 더 옅게(0.035) 가미해
+   "프롬프트 찾기" 카드까지 같은 컨셉이 자연스럽게 이어지도록 한다. */
+.surface-tinted-rainbow {
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(66, 133, 244, 0.035) 0,
+    rgba(66, 133, 244, 0.035) 160px,
+    rgba(234, 67, 53, 0.035) 160px,
+    rgba(234, 67, 53, 0.035) 320px,
+    rgba(251, 188, 5, 0.035) 320px,
+    rgba(251, 188, 5, 0.035) 480px,
+    rgba(52, 168, 83, 0.035) 480px,
+    rgba(52, 168, 83, 0.035) 640px
+  );
+}
+
+/* 고대비 선호 사용자에게는 패턴을 끄고 단색 배경만 유지한다. */
+@media (prefers-contrast: more) {
+  html,
+  .surface-tinted-rainbow {
+    background-image: none;
+  }
 }
 
 @keyframes block-gradient-pulse {

@@ -12,7 +12,7 @@ function Baro({ children }: { children: ReactNode }) {
 
 export function HeroSection() {
   return (
-    <section className="border-b border-border bg-surface">
+    <section className="border-b border-border">
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 sm:py-16 lg:flex-row lg:items-center lg:gap-16 lg:px-8 lg:py-24">
         <div
           className="group/cover w-full max-w-[240px] shrink-0 self-center rounded-[var(--radius-soft)] shadow-card transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-card-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:max-w-[300px] lg:w-[320px] lg:max-w-none lg:self-auto"
