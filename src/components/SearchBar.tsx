@@ -28,7 +28,7 @@ export function SearchBar({
           value={query}
           onChange={(e) => onQueryChange(e.target.value)}
           placeholder="장, 절, 쪽수, 프롬프트 내용…"
-          className="w-full border border-border bg-surface px-4 py-3 text-base font-semibold leading-[1.5] text-ink outline-none rounded-[var(--radius-soft)] focus:ring-2 focus:ring-gemini-blue"
+          className="min-h-[48px] w-full border border-border bg-surface px-4 py-3 text-base font-semibold leading-[1.5] text-ink outline-none rounded-[var(--radius-soft)] focus:ring-2 focus:ring-gemini-blue"
         />
       </div>
       <div className="w-full md:max-w-xs">
@@ -42,7 +42,7 @@ export function SearchBar({
           id="chapter"
           value={chapter}
           onChange={(e) => onChapterChange(e.target.value)}
-          className="w-full border border-border bg-surface px-4 py-3 text-base font-semibold leading-[1.5] text-ink outline-none rounded-[var(--radius-soft)] focus:ring-2 focus:ring-gemini-blue"
+          className="min-h-[48px] w-full border border-border bg-surface px-4 py-3 text-base font-semibold leading-[1.5] text-ink outline-none rounded-[var(--radius-soft)] focus:ring-2 focus:ring-gemini-blue"
         >
           <option value="">전체</option>
           {chapters.map((c) => (

@@ -48,7 +48,7 @@ export function BuyLinks() {
               animationDelay: item.delay,
             } as CSSProperties
           }
-          className="purchase-button-float inline-flex min-h-[44px] items-center justify-center rounded-[var(--radius-soft)] bg-[var(--buy-color)] px-4 py-3 text-base leading-[1.5] font-bold tracking-wide text-white uppercase shadow-[0_10px_24px_var(--buy-shadow)] transition-[background-color,box-shadow,transform] duration-200 ease-out hover:-translate-y-1 hover:bg-[var(--buy-hover-color)] hover:shadow-[0_14px_30px_var(--buy-shadow)] active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gemini-blue motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
+          className="purchase-button-float inline-flex min-h-[48px] w-full items-center justify-center rounded-[var(--radius-soft)] bg-[var(--buy-color)] px-4 py-3 text-base leading-[1.5] font-bold tracking-wide text-white uppercase shadow-[0_10px_24px_var(--buy-shadow)] transition-[background-color,box-shadow,transform] duration-200 ease-out hover:-translate-y-1 hover:bg-[var(--buy-hover-color)] hover:shadow-[0_14px_30px_var(--buy-shadow)] active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gemini-blue motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 sm:w-auto sm:min-w-[104px]"
         >
           {item.label}
         </a>

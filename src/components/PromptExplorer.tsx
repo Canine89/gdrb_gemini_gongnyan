@@ -41,8 +41,8 @@ export function PromptExplorer({ initialRows }: Props) {
   const filterActive = query.trim().length > 0 || chapter.length > 0;
 
   return (
-    <section className="mx-auto max-w-7xl px-4 pb-28 pt-12 sm:px-6 sm:pt-16 lg:px-8 lg:pt-20">
-      <h2 className="text-[32px] leading-[1.15] font-bold text-ink md:text-[48px] md:leading-[0.95]">
+    <section className="mx-auto w-full max-w-7xl px-4 pb-16 pt-10 sm:px-6 sm:pb-24 sm:pt-16 lg:px-8 lg:pt-20">
+      <h2 className="text-[30px] leading-[1.15] font-bold text-ink sm:text-[36px] md:text-[48px] md:leading-[0.95]">
         프롬프트 찾기
       </h2>
       <p className="mt-3 max-w-2xl text-base leading-[1.5] text-[hsl(0,0%,28%)]">
@@ -52,8 +52,8 @@ export function PromptExplorer({ initialRows }: Props) {
         하세요.
       </p>
 
-      <ScrollReveal className="mt-10">
-        <div className="border border-border-light bg-surface-muted p-6 shadow-card sm:p-8 md:p-10 rounded-[var(--radius-soft)]">
+      <ScrollReveal className="mt-8 w-full sm:mt-10">
+        <div className="w-full border border-border-light bg-surface-muted p-4 shadow-card sm:p-8 md:p-10 rounded-[var(--radius-soft)]">
           <SearchBar
             query={query}
             onQueryChange={setQuery}
@@ -61,7 +61,7 @@ export function PromptExplorer({ initialRows }: Props) {
             onChapterChange={setChapter}
             chapters={chapters}
           />
-          <p className="mt-6 flex flex-wrap items-center gap-2 text-sm leading-[1.43] text-[hsl(0,0%,28%)]">
+          <p className="mt-5 flex flex-wrap items-center gap-2 text-sm leading-[1.43] text-[hsl(0,0%,28%)] sm:mt-6">
             <span>
               총 {initialRows.length}개 중{" "}
               <span className="font-extrabold text-gemini-blue-dark">
@@ -72,25 +72,19 @@ export function PromptExplorer({ initialRows }: Props) {
             <span
               className={
                 filterActive
-                  ? "border-gemini-blue bg-gemini-tint/90 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-gemini-blue-dark border"
-                  : "border-border bg-surface px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-[hsl(0,0%,32%)] border"
+                  ? "border-gemini-blue bg-gemini-tint/90 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-gemini-blue-dark border rounded-full"
+                  : "border-border bg-surface px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-[hsl(0,0%,32%)] border rounded-full"
               }
             >
               {filterActive ? "필터 적용 중" : "전체 보기"}
             </span>
           </p>
 
-          {filtered.length === 0 ? (
-            <p className="mt-10 text-base text-ink">
-              조건에 맞는 프롬프트가 없습니다.
-            </p>
-          ) : (
-            <PromptTable
-              rows={filtered}
-              sortAsc={sortAsc}
-              onToggleSort={() => setSortAsc((v) => !v)}
-            />
-          )}
+          <PromptTable
+            rows={filtered}
+            sortAsc={sortAsc}
+            onToggleSort={() => setSortAsc((v) => !v)}
+          />
         </div>
       </ScrollReveal>
     </section>

@@ -34,7 +34,14 @@ export function PromptTable({ rows, sortAsc, onToggleSort }: Props) {
   return (
     <>
       <div className="mt-10 hidden overflow-x-auto md:block">
-        <table className="w-full border-collapse text-left text-base leading-[1.5]">
+        <table className="w-full table-fixed border-collapse text-left text-base leading-[1.5]">
+          <colgroup>
+            <col className="w-[18%] lg:w-[16%]" />
+            <col className="w-[24%] lg:w-[22%]" />
+            <col className="w-[10%]" />
+            <col className="w-[36%] lg:w-[42%]" />
+            <col className="w-[12%] lg:w-[10%]" />
+          </colgroup>
           <thead>
             <tr className="border-b border-border">
               <th className="pb-4 pr-4 text-sm font-bold uppercase tracking-wide text-ink">
@@ -64,18 +71,28 @@ export function PromptTable({ rows, sortAsc, onToggleSort }: Props) {
             </tr>
           </thead>
           <tbody>
+            {rows.length === 0 ? (
+              <tr className="border-b border-border-light">
+                <td
+                  colSpan={5}
+                  className="py-12 text-center text-base font-semibold text-[hsl(0,0%,32%)]"
+                >
+                  조건에 맞는 프롬프트가 없습니다.
+                </td>
+              </tr>
+            ) : null}
             {rows.map((r) => (
               <tr key={r.id} className={rowInteractive}>
-                <td className="max-w-[140px] py-4 pr-4 align-top text-ink transition-colors duration-200 group-hover:text-gemini-blue-dark group-focus-within:text-gemini-blue-dark">
+                <td className="py-4 pr-4 align-top text-ink transition-colors duration-200 group-hover:text-gemini-blue-dark group-focus-within:text-gemini-blue-dark">
                   {r.chapter}
                 </td>
-                <td className="max-w-[220px] py-4 pr-4 align-top text-ink">
+                <td className="py-4 pr-4 align-top text-ink">
                   {r.section || "—"}
                 </td>
                 <td className="whitespace-nowrap py-4 pr-4 align-top text-ink">
                   {r.page > 0 ? `${r.page}쪽` : "—"}
                 </td>
-                <td className="max-w-xl py-4 pr-4 align-top text-[hsl(0,0%,28%)] transition-colors duration-200 group-hover:text-ink group-focus-within:text-ink">
+                <td className="py-4 pr-4 align-top text-[hsl(0,0%,28%)] transition-colors duration-200 group-hover:text-ink group-focus-within:text-ink">
                   <p className="line-clamp-3 whitespace-pre-wrap">{preview(r.prompt)}</p>
                   {r.prompt.length > 200 ? (
                     <button
@@ -96,11 +113,16 @@ export function PromptTable({ rows, sortAsc, onToggleSort }: Props) {
         </table>
       </div>
 
-      <ul className="mt-10 flex flex-col gap-4 md:hidden">
+      <ul className="mt-6 flex flex-col gap-3 sm:mt-8 md:hidden">
+        {rows.length === 0 ? (
+          <li className="shadow-card border border-border-light bg-surface p-6 text-center text-base font-semibold text-[hsl(0,0%,32%)] rounded-[var(--radius-soft)]">
+            조건에 맞는 프롬프트가 없습니다.
+          </li>
+        ) : null}
         {rows.map((r) => (
           <li
             key={r.id}
-            className="group shadow-card border border-border-light bg-surface p-5 rounded-[var(--radius-soft)] transition-[background-color,border-color,box-shadow] duration-200 ease-out hover:border-gemini-blue/40 hover:bg-gemini-tint/25 hover:shadow-card-hover focus-within:border-gemini-blue/40 focus-within:bg-gemini-tint/25 focus-within:shadow-card-hover"
+            className="group shadow-card border border-border-light bg-surface p-4 rounded-[var(--radius-soft)] transition-[background-color,border-color,box-shadow] duration-200 ease-out hover:border-gemini-blue/40 hover:bg-gemini-tint/25 hover:shadow-card-hover focus-within:border-gemini-blue/40 focus-within:bg-gemini-tint/25 focus-within:shadow-card-hover sm:p-5"
           >
             <p className="text-sm font-bold uppercase tracking-wide text-ink transition-colors duration-200 group-hover:text-gemini-blue-dark">
               {r.chapter}
@@ -112,17 +134,17 @@ export function PromptTable({ rows, sortAsc, onToggleSort }: Props) {
             <p className="mt-3 line-clamp-4 whitespace-pre-wrap text-base leading-[1.5] text-[hsl(0,0%,24%)]">
               {preview(r.prompt, 160)}
             </p>
-            <div className="mt-4 flex flex-wrap gap-3">
+            <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               {r.prompt.length > 160 ? (
                 <button
                   type="button"
-                  className="text-sm font-semibold text-gemini-blue-dark underline decoration-gemini-blue underline-offset-4"
+                  className="w-fit text-sm font-semibold text-gemini-blue-dark underline decoration-gemini-blue underline-offset-4"
                   onClick={() => setOpen(r)}
                 >
                   더 보기
                 </button>
               ) : null}
-              <CopyButton text={r.prompt} className="ml-auto" />
+              <CopyButton text={r.prompt} className="w-full sm:ml-auto sm:w-auto" />
             </div>
           </li>
         ))}
@@ -130,7 +152,7 @@ export function PromptTable({ rows, sortAsc, onToggleSort }: Props) {
 
       {open ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(31,31,31,0.48)] p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(31,31,31,0.48)] p-3 sm:p-4"
           role="presentation"
           onClick={() => setOpen(null)}
         >
@@ -138,13 +160,13 @@ export function PromptTable({ rows, sortAsc, onToggleSort }: Props) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="prompt-dialog-title"
-            className="shadow-card max-h-[85vh] w-full max-w-2xl overflow-y-auto border border-border bg-surface p-8 rounded-[var(--radius-soft)]"
+            className="shadow-card max-h-[85vh] w-full max-w-2xl overflow-y-auto border border-border bg-surface p-5 rounded-[var(--radius-soft)] sm:p-8"
             onClick={(e) => e.stopPropagation()}
             onKeyDown={(e) => e.stopPropagation()}
           >
             <h3
               id="prompt-dialog-title"
-              className="text-2xl leading-[1.15] font-bold text-ink"
+              className="text-xl leading-[1.15] font-bold text-ink sm:text-2xl"
             >
               전체 프롬프트
             </h3>
@@ -153,14 +175,14 @@ export function PromptTable({ rows, sortAsc, onToggleSort }: Props) {
               {open.section ? ` · ${open.section}` : ""}
               {open.page > 0 ? ` · ${open.page}쪽` : ""}
             </p>
-            <pre className="mt-6 whitespace-pre-wrap font-sans text-base leading-[1.5] text-ink">
+            <pre className="mt-5 whitespace-pre-wrap font-sans text-base leading-[1.5] text-ink sm:mt-6">
               {open.prompt}
             </pre>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <CopyButton text={open.prompt} />
+            <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
+              <CopyButton text={open.prompt} className="w-full sm:w-auto" />
               <button
                 type="button"
-                className="inline-flex min-h-[44px] items-center justify-center border border-border bg-surface px-4 py-3 text-base font-semibold text-ink transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gemini-blue motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 rounded-[var(--radius-soft)] hover:bg-gemini-tint/60"
+                className="inline-flex min-h-[44px] w-full items-center justify-center border border-border bg-surface px-4 py-3 text-base font-semibold text-ink transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gemini-blue motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 rounded-[var(--radius-soft)] hover:bg-gemini-tint/60 sm:w-auto"
                 onClick={() => setOpen(null)}
               >
                 닫기
