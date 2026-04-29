@@ -1,26 +1,140 @@
 @import "tailwindcss";
+@import "pretendard/dist/web/static/pretendard.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* Gemini / Google (book cover point colors) */
+  --color-gemini-blue: #4285f4;
+  --color-gemini-blue-light: #669df6;
+  --color-gemini-blue-dark: #1967d2;
+  --color-gemini-green: #34a853;
+  --color-gemini-yellow: #fbbc05;
+  --color-gemini-red: #ea4335;
+  --color-gemini-tint: #e8f0fe;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Text & ink (표지 검정 타이포에 맞춤) */
+  --color-ink: #202124;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Surfaces */
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8f9fa;
+
+  /* Neutrals */
+  --color-border: #dadce0;
+  --color-border-light: #e8eaed;
+
+  --radius-sharp: 0;
+  --radius-soft: 0.75rem;
+
+  /* 카드 그림자 — 웜 톤 대신 쿨 그레이 + 살짝 블루 */
+  --shadow-card:
+    rgba(60, 64, 67, 0.12) 0 1px 3px 0,
+    rgba(60, 64, 67, 0.08) 0 4px 12px 0,
+    rgba(66, 133, 244, 0.06) 0 12px 28px -4px;
+
+  --shadow-card-hover:
+    rgba(60, 64, 67, 0.16) 0 2px 6px 0,
+    rgba(60, 64, 67, 0.12) 0 8px 20px 0,
+    rgba(66, 133, 244, 0.12) 0 18px 40px -4px;
+
+  --font-sans: "Pretendard", Arial, ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+@keyframes block-gradient-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 0.94;
+    filter: brightness(1.06);
+  }
+}
+
+.block-gradient-animate {
+  animation: block-gradient-pulse 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block-gradient-animate {
+    animation: none;
+  }
+}
+
+@keyframes copy-success-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.copy-button-success {
+  animation: copy-success-pop 0.35s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-button-success {
+    animation: none;
+  }
+}
+
+@keyframes purchase-button-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -0.3rem;
+  }
+}
+
+.purchase-button-float {
+  animation: purchase-button-float 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .purchase-button-float {
+    animation: none;
+  }
+}
+
+@keyframes scroll-reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scroll-reveal-ready {
+  animation: scroll-reveal-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.scroll-reveal-pending {
+  opacity: 0;
+  transform: translateY(1rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal-ready,
+  .scroll-reveal-pending {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
