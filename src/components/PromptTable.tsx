@@ -12,14 +12,16 @@ function preview(text: string, max = 200) {
 
 type Props = {
   rows: PromptRow[];
-  sortAsc: boolean;
-  onToggleSort: () => void;
 };
 
 const rowInteractive =
   "group border-b border-border-light transition-colors duration-200 ease-out hover:bg-[linear-gradient(90deg,rgba(66,133,244,0.10),rgba(66,133,244,0.035)_42%,transparent)] focus-within:bg-[linear-gradient(90deg,rgba(66,133,244,0.10),rgba(66,133,244,0.035)_42%,transparent)]";
 
-export function PromptTable({ rows, sortAsc, onToggleSort }: Props) {
+function stepLabel(order: number) {
+  return order > 0 ? `${order}단계` : "단계 없음";
+}
+
+export function PromptTable({ rows }: Props) {
   const [open, setOpen] = useState<PromptRow | null>(null);
 
   useEffect(() => {
@@ -36,31 +38,22 @@ export function PromptTable({ rows, sortAsc, onToggleSort }: Props) {
       <div className="mt-10 hidden overflow-x-auto md:block">
         <table className="w-full table-fixed border-collapse text-left text-base leading-[1.5]">
           <colgroup>
-            <col className="w-[18%] lg:w-[16%]" />
-            <col className="w-[24%] lg:w-[22%]" />
+            <col className="w-[14%]" />
+            <col className="w-[28%] lg:w-[30%]" />
             <col className="w-[10%]" />
-            <col className="w-[36%] lg:w-[42%]" />
+            <col className="w-[38%] lg:w-[40%]" />
             <col className="w-[12%] lg:w-[10%]" />
           </colgroup>
           <thead>
             <tr className="border-b border-border">
               <th className="pb-4 pr-4 text-sm font-bold uppercase tracking-wide text-ink">
-                장
+                바로
               </th>
               <th className="pb-4 pr-4 text-sm font-bold uppercase tracking-wide text-ink">
-                절
+                활용 주제
               </th>
-              <th className="pb-4 pr-4">
-                <button
-                  type="button"
-                  onClick={onToggleSort}
-                  className="inline-flex items-center gap-1 text-sm font-bold uppercase tracking-wide text-ink underline-offset-4 hover:underline"
-                >
-                  쪽수
-                  <span aria-hidden className="text-gemini-blue">
-                    {sortAsc ? "↑" : "↓"}
-                  </span>
-                </button>
+              <th className="pb-4 pr-4 text-sm font-bold uppercase tracking-wide text-ink">
+                단계
               </th>
               <th className="pb-4 pr-4 text-sm font-bold uppercase tracking-wide text-ink">
                 프롬프트
@@ -84,13 +77,16 @@ export function PromptTable({ rows, sortAsc, onToggleSort }: Props) {
             {rows.map((r) => (
               <tr key={r.id} className={rowInteractive}>
                 <td className="py-4 pr-4 align-top text-ink transition-colors duration-200 group-hover:text-gemini-blue-dark group-focus-within:text-gemini-blue-dark">
-                  {r.chapter}
+                  <span className="block font-extrabold">{r.number}</span>
+                  <span className="mt-1 inline-flex border border-gemini-blue/20 bg-gemini-tint/80 px-2 py-0.5 text-xs font-bold text-gemini-blue-dark rounded-full">
+                    {r.chapter}
+                  </span>
                 </td>
                 <td className="py-4 pr-4 align-top text-ink">
-                  {r.section || "—"}
+                  {r.title}
                 </td>
                 <td className="whitespace-nowrap py-4 pr-4 align-top text-ink">
-                  {r.page > 0 ? `${r.page}쪽` : "—"}
+                  {stepLabel(r.order)}
                 </td>
                 <td className="py-4 pr-4 align-top text-[hsl(0,0%,28%)] transition-colors duration-200 group-hover:text-ink group-focus-within:text-ink">
                   <p className="line-clamp-3 whitespace-pre-wrap">{preview(r.prompt)}</p>
@@ -124,12 +120,19 @@ export function PromptTable({ rows, sortAsc, onToggleSort }: Props) {
             key={r.id}
             className="group shadow-card border border-border-light bg-white/85 p-4 rounded-[var(--radius-soft)] backdrop-blur-sm transition-[background-color,border-color,box-shadow] duration-200 ease-out hover:border-gemini-blue/40 hover:bg-gemini-tint/40 hover:shadow-card-hover focus-within:border-gemini-blue/40 focus-within:bg-gemini-tint/40 focus-within:shadow-card-hover sm:p-5"
           >
-            <p className="text-sm font-bold uppercase tracking-wide text-ink transition-colors duration-200 group-hover:text-gemini-blue-dark">
-              {r.chapter}
-            </p>
-            <p className="mt-1 text-base text-ink">{r.section || "—"}</p>
-            <p className="mt-1 text-sm text-[hsl(0,0%,24%)]">
-              {r.page > 0 ? `${r.page}쪽` : "쪽수 없음"}
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="text-sm font-extrabold uppercase tracking-wide text-ink transition-colors duration-200 group-hover:text-gemini-blue-dark">
+                {r.number}
+              </p>
+              <span className="border border-gemini-blue/20 bg-gemini-tint/80 px-2 py-0.5 text-xs font-bold text-gemini-blue-dark rounded-full">
+                {r.chapter}
+              </span>
+              <span className="border border-border-light bg-white/75 px-2 py-0.5 text-xs font-bold text-[hsl(0,0%,28%)] rounded-full">
+                {stepLabel(r.order)}
+              </span>
+            </div>
+            <p className="mt-2 text-base font-bold leading-[1.45] text-ink">
+              {r.title}
             </p>
             <p className="mt-3 line-clamp-4 whitespace-pre-wrap text-base leading-[1.5] text-[hsl(0,0%,24%)]">
               {preview(r.prompt, 160)}
@@ -172,8 +175,9 @@ export function PromptTable({ rows, sortAsc, onToggleSort }: Props) {
             </h3>
             <p className="mt-2 text-sm text-[hsl(0,0%,24%)]">
               {open.chapter}
-              {open.section ? ` · ${open.section}` : ""}
-              {open.page > 0 ? ` · ${open.page}쪽` : ""}
+              {` · ${open.number}`}
+              {` · ${open.title}`}
+              {open.order > 0 ? ` · ${open.order}단계` : ""}
             </p>
             <pre className="mt-5 whitespace-pre-wrap font-sans text-base leading-[1.5] text-ink sm:mt-6">
               {open.prompt}

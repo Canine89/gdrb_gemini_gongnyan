@@ -15,27 +15,25 @@ export async function fetchPrompts(): Promise<PromptRow[]> {
     });
     const data = parsed.data ?? [];
 
-    let curChapter = "";
-    let curSection = "";
     const rows: PromptRow[] = [];
 
     for (const r of data) {
       const 장 = r["장"]?.trim() ?? "";
-      const 절 = r["절"]?.trim() ?? "";
-      const 쪽 = r["쪽수"]?.trim() ?? "";
+      const 번호 = r["번호"]?.trim() ?? "";
+      const 제목 = r["제목"]?.trim() ?? "";
+      const 순서 = r["순서"]?.trim() ?? "";
       const 프롬프트 = r["프롬프트"]?.trim() ?? "";
 
-      if (장) curChapter = 장;
-      if (절) curSection = 절;
       if (!프롬프트) continue;
-      if (!curChapter) continue;
+      if (!장 || !번호 || !제목) continue;
 
-      const pageNum = Number.parseInt(쪽.replace(/[^\d]/g, ""), 10);
+      const orderNum = Number.parseInt(순서.replace(/[^\d]/g, ""), 10);
       rows.push({
         id: rows.length,
-        chapter: curChapter,
-        section: curSection,
-        page: Number.isFinite(pageNum) ? pageNum : 0,
+        chapter: 장,
+        number: 번호,
+        title: 제목,
+        order: Number.isFinite(orderNum) ? orderNum : 0,
         prompt: 프롬프트,
       });
     }

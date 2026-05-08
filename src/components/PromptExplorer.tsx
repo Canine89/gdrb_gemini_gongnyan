@@ -13,7 +13,6 @@ type Props = {
 export function PromptExplorer({ initialRows }: Props) {
   const [query, setQuery] = useState("");
   const [chapter, setChapter] = useState("");
-  const [sortAsc, setSortAsc] = useState(true);
 
   const chapters = useMemo(() => {
     const s = new Set<string>();
@@ -25,18 +24,14 @@ export function PromptExplorer({ initialRows }: Props) {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const out = initialRows.filter((r) => {
+    return initialRows.filter((r) => {
       const matchChapter = !chapter || r.chapter === chapter;
-      const hay = `${r.chapter} ${r.section} ${r.page} ${r.prompt}`.toLowerCase();
+      const hay =
+        `${r.chapter} ${r.number} ${r.title} ${r.order} ${r.prompt}`.toLowerCase();
       const matchQ = !q || hay.includes(q);
       return matchChapter && matchQ;
     });
-    return [...out].sort((a, b) => {
-      const byPage = sortAsc ? a.page - b.page : b.page - a.page;
-      if (byPage !== 0) return byPage;
-      return sortAsc ? a.id - b.id : b.id - a.id;
-    });
-  }, [initialRows, query, chapter, sortAsc]);
+  }, [initialRows, query, chapter]);
 
   const filterActive = query.trim().length > 0 || chapter.length > 0;
 
@@ -82,8 +77,6 @@ export function PromptExplorer({ initialRows }: Props) {
 
           <PromptTable
             rows={filtered}
-            sortAsc={sortAsc}
-            onToggleSort={() => setSortAsc((v) => !v)}
           />
         </div>
       </ScrollReveal>

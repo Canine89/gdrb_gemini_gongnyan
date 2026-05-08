@@ -1,7 +1,8 @@
 export type PromptRow = {
   id: number;
   chapter: string;
-  section: string;
-  page: number;
+  number: string;
+  title: string;
+  order: number;
   prompt: string;
 };

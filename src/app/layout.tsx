@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(metadataBaseUrl),
   title: "바로바로 제미나이x구글 AI · 프롬프트 이지 Copy&Paste",
   description:
-    "프롬프트 입력하느라 고생하지 마세요. 장·절·쪽수로 찾아 바로 붙여 쓰세요.",
+    "프롬프트 입력하느라 고생하지 마세요. 바로 번호와 활용 주제로 찾아 바로 붙여 쓰세요.",
   openGraph: {
     title: "바로바로 제미나이x구글 AI · 프롬프트 이지 Copy&Paste",
     description:

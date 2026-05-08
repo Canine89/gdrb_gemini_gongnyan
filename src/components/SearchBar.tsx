@@ -27,7 +27,7 @@ export function SearchBar({
           type="search"
           value={query}
           onChange={(e) => onQueryChange(e.target.value)}
-          placeholder="장, 절, 쪽수, 프롬프트 내용…"
+          placeholder="장, 바로 번호, 제목, 프롬프트 내용…"
           className="min-h-[48px] w-full border border-border bg-surface px-4 py-3 text-base font-semibold leading-[1.5] text-ink outline-none rounded-[var(--radius-soft)] focus:ring-2 focus:ring-gemini-blue"
         />
       </div>
